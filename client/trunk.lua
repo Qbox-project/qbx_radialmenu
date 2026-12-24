@@ -100,7 +100,6 @@ RegisterNetEvent('qb-trunk:client:KidnapTrunk', function()
     if not closestVehicle then return exports.qbx_core:Notify(locale("error.no_vehicle_found"), 'error') end
 
     TriggerEvent('police:client:KidnapPlayer')
-    TriggerServerEvent("police:server:CuffPlayer", GetPlayerServerId(closestPlayer), false)
     Wait(50)
     TriggerServerEvent("qb-trunk:server:KidnapTrunk", GetPlayerServerId(closestPlayer), NetworkGetNetworkIdFromEntity(closestVehicle))
 end)
