@@ -85,8 +85,10 @@ RegisterNetEvent('qb-trunk:client:KidnapTrunk', function()
     local closestPlayer = getClosestPlayer()
     if not closestPlayer then return end
 
-    local closestVehicle = lib.getClosestVehicle(GetEntityCoords(cache.ped))
-    if not isKidnapping or not closestVehicle then return exports.qbx_core:Notify(locale("error.not_kidnapped"), 'error') end
+    if not isKidnapping then return exports.qbx_core:Notify(locale("error.not_kidnapped"), 'error') end
+
+    local closestVehicle = lib.getClosestVehicle(GetEntityCoords(cache.ped), 5.0, false)
+    if not closestVehicle then return exports.qbx_core:Notify(locale("error.no_vehicle_found"), 'error') end
 
     TriggerEvent('police:client:KidnapPlayer')
     TriggerServerEvent("police:server:CuffPlayer", GetPlayerServerId(closestPlayer), false)
