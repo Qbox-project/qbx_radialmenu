@@ -82,5 +82,5 @@ end)
 lib.addCommand('putintrunk', {
     help = locale("general.putintrunk_command_desc"),
 }, function(source)
-    TriggerClientEvent('qb-trunk:server:KidnapTrunk', source)
+    TriggerClientEvent('qb-trunk:client:KidnapTrunk', source)
 end)
