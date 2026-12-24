@@ -129,7 +129,8 @@ RegisterNetEvent('qb-trunk:client:KidnapGetIn', function(vehicleNetId)
                             inTrunk = true
                             isKidnapped = true
                             Wait(500)
-                            SetVehicleDoorShut(closestVehicle, 5, false)
+                            -- door natives only last on the client that owns the vehicle
+                            TriggerServerEvent('qb-radialmenu:trunk:server:Door', false, plate, 5)
                             exports.qbx_core:Notify(locale("success.entered_trunk"), 'success', 4000)
                             TrunkCam(true)
                         else

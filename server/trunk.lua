@@ -27,8 +27,10 @@ end
 
 RegisterNetEvent('qb-radialmenu:trunk:server:Door', function(open, plate, door)
     plate = normalizePlate(plate)
-    if not plate or type(open) ~= 'boolean' or math.type(door) ~= 'integer' or door < 0 or door > 7 or not getNearbyVehicle(source, plate) then return end
-    TriggerClientEvent('qb-radialmenu:trunk:client:Door', -1, plate, door, open)
+    if not plate or type(open) ~= 'boolean' or math.type(door) ~= 'integer' or door < 0 or door > 7 then return end
+    local vehicle = getNearbyVehicle(source, plate)
+    if not vehicle then return end
+    TriggerClientEvent('qb-radialmenu:trunk:client:Door', NetworkGetEntityOwner(vehicle), plate, door, open, NetworkGetNetworkIdFromEntity(vehicle))
 end)
 
 RegisterNetEvent('qb-trunk:server:setTrunkBusy', function(plate, busy)
