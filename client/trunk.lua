@@ -98,6 +98,7 @@ RegisterNetEvent('qb-trunk:client:KidnapTrunk', function()
 
     local closestVehicle = lib.getClosestVehicle(GetEntityCoords(cache.ped), 5.0, false)
     if not closestVehicle then return exports.qbx_core:Notify(locale("error.no_vehicle_found"), 'error') end
+    if GetVehicleDoorAngleRatio(closestVehicle, 5) <= 0 then return exports.qbx_core:Notify(locale("error.trunk_closed"), 'error') end
 
     TriggerEvent('police:client:KidnapPlayer')
     Wait(50)
