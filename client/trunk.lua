@@ -224,8 +224,8 @@ CreateThread(function()
             sleep = 0
             SetCamRot(cam, -2.5, 0.0, vehHeading, 0.0)
             SetCamCoord(cam, drawPos.x, drawPos.y, drawPos.z + 2)
-            -- qbx_police detaches the occupant on its own, and so does deleting the vehicle
-            if not IsEntityAVehicle(vehicle) then resetTrunkState() end
+            -- qbx_police detaches or seats the occupant on its own, and deleting the vehicle detaches them
+            if cache.vehicle or not IsEntityAVehicle(vehicle) then resetTrunkState() end
         end
         Wait(sleep)
     end
