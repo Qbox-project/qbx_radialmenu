@@ -2,6 +2,7 @@ local config = require 'config.client'
 local inTrunk = false
 local isKidnapped = false
 local isKidnapping = false
+local trunkPlate
 local cam = 0
 local disabledTrunk = {
     [`penetrator`] = "penetrator",
@@ -65,6 +66,14 @@ local function TrunkCam(bool)
     end
 end
 
+local function resetTrunkState()
+    inTrunk = false
+    isKidnapped = false
+    TriggerServerEvent('qb-trunk:server:setTrunkBusy', trunkPlate, false)
+    StopAnimTask(cache.ped, "fin_ext_p1-7", "cs_devin_dual-7", 1.0)
+    TrunkCam(false)
+end
+
 local function getClosestPlayer(distance)
     local coords = GetEntityCoords(cache.ped)
     local player, playerPed = lib.getClosestPlayer(coords, (distance or 2.5))
@@ -116,6 +125,7 @@ RegisterNetEvent('qb-trunk:client:KidnapGetIn', function(vehicleNetId)
                             lib.playAnim(cache.ped, "fin_ext_p1-7", "cs_devin_dual-7", 8.0, 8.0, -1, 1, 999.0, false, false, false)
                             AttachEntityToEntity(cache.ped, closestVehicle, 0, offset.x, offset.y, offset.z, 0, 0, 40.0, true, true, true, true, 1, true)
                             TriggerServerEvent('qb-trunk:server:setTrunkBusy', plate, true)
+                            trunkPlate = plate
                             inTrunk = true
                             Wait(500)
                             SetVehicleDoorShut(closestVehicle, 5, false)
@@ -175,6 +185,7 @@ RegisterNetEvent('qb-trunk:client:GetIn', function()
                             lib.playAnim(cache.ped, "fin_ext_p1-7", "cs_devin_dual-7", 8.0, 8.0, -1, 1, 999.0, false, false, false)
                             AttachEntityToEntity(cache.ped, closestVehicle, 0, offset.x, offset.y, offset.z, 0, 0, 40.0, true, true, true, true, 1, true)
                             TriggerServerEvent('qb-trunk:server:setTrunkBusy', plate, true)
+                            trunkPlate = plate
                             inTrunk = true
                             Wait(500)
                             SetVehicleDoorShut(closestVehicle, 5, false)
@@ -212,6 +223,8 @@ CreateThread(function()
             sleep = 0
             SetCamRot(cam, -2.5, 0.0, vehHeading, 0.0)
             SetCamCoord(cam, drawPos.x, drawPos.y, drawPos.z + 2)
+            -- qbx_police detaches the occupant on its own, and so does deleting the vehicle
+            if not IsEntityAVehicle(vehicle) then resetTrunkState() end
         end
         Wait(sleep)
     end

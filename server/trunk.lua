@@ -33,7 +33,7 @@ end)
 
 RegisterNetEvent('qb-trunk:server:setTrunkBusy', function(plate, busy)
     plate = normalizePlate(plate)
-    if not plate or type(busy) ~= 'boolean' or not getNearbyVehicle(source, plate) then return end
+    if not plate or type(busy) ~= 'boolean' or busy and not getNearbyVehicle(source, plate) then return end
     if busy then
         if trunkBusy[plate] and trunkBusy[plate] ~= source then return end
         trunkBusy[plate] = source
