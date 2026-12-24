@@ -127,11 +127,11 @@ RegisterNetEvent('qb-trunk:client:KidnapGetIn', function(vehicleNetId)
                             TriggerServerEvent('qb-trunk:server:setTrunkBusy', plate, true)
                             trunkPlate = plate
                             inTrunk = true
+                            isKidnapped = true
                             Wait(500)
                             SetVehicleDoorShut(closestVehicle, 5, false)
                             exports.qbx_core:Notify(locale("success.entered_trunk"), 'success', 4000)
                             TrunkCam(true)
-                            isKidnapped = true
                         else
                             exports.qbx_core:Notify(locale("error.trunk_closed"), 'error', 2500)
                         end
