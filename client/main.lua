@@ -225,20 +225,21 @@ RegisterNetEvent('radialmenu:client:ChangeSeat', function(id, label)
     exports.qbx_core:Notify(locale('info.switched_seats', label))
 end)
 
-RegisterNetEvent('qb-radialmenu:trunk:client:Door', function(plate, door, open)
-    if not cache.vehicle then
+RegisterNetEvent('qb-radialmenu:trunk:client:Door', function(plate, door, open, vehicleNetId)
+    local vehicle = vehicleNetId and NetworkGetEntityFromNetworkId(vehicleNetId) or cache.vehicle
+    if not vehicle then
         return
     end
 
-    local pl = qbx.getVehiclePlate(cache.vehicle)
+    local pl = qbx.getVehiclePlate(vehicle)
     if pl ~= plate then
         return
     end
 
     if open then
-        SetVehicleDoorOpen(cache.vehicle, door, false, false)
+        SetVehicleDoorOpen(vehicle, door, false, false)
     else
-        SetVehicleDoorShut(cache.vehicle, door, false)
+        SetVehicleDoorShut(vehicle, door, false)
     end
 end)
 
