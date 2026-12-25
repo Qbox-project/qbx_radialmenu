@@ -6,6 +6,7 @@
     "extra_deactivated": "Ekstra %s devre dışı bırakıldı.",
     "extra_not_present": "Bu araçta ekstra %s bulunmamaktadır.",
     "not_driver": "Aracı sen kullanmıyorsun.",
+    "not_in_vehicle": "Araçta değilsin.",
     "vehicle_driving_fast": "Bu araç çok hızlı gidiyor.",
     "seat_occupied": "Bu koltuk dolu.",
     "race_harness_on": "Yarış kemeri taktın, değiştiremezsin.",

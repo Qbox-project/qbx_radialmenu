@@ -5,6 +5,7 @@
         "extra_deactivated": "Ekstra %s er blevet deaktiveret",
         "extra_not_present": "Ekstra %s er ikke til stede på dette køretøj",
         "not_driver": "Du er ikke føreren af køretøjet",
+        "not_in_vehicle": "Du er ikke i et køretøj",
         "vehicle_driving_fast": "Dette køretøj bevæger sig for hurtigt",
         "race_harness_on": "Du har en racer-selepude på; du kan ikke skifte",
         "obj_not_found": "Kunne ikke oprette det ønskede objekt",

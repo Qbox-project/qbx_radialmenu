@@ -5,6 +5,7 @@
         "extra_deactivated": "Dodatek %s byl deaktivován",
         "extra_not_present": "Dodatek %s na tomto vozidle není k dispozici",
         "not_driver": "Nejste řidičem tohoto vozidla",
+        "not_in_vehicle": "Nejste ve vozidle",
         "vehicle_driving_fast": "Toto vozidlo jede příliš rychle",
         "seat_occupied": "Tento sedadlo je obsazeno",
         "race_harness_on": "Máte nasazený závodní postroj, nemůžete přepnout",

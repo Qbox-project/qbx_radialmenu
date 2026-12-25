@@ -5,6 +5,7 @@
         "extra_deactivated": "Extra %s foi desativado",
         "extra_not_present": "Extra %s não está definido neste veículo",
         "not_driver": "Não és o condutor deste veículo",
+        "not_in_vehicle": "Não estás num veículo",
         "vehicle_driving_fast": "Este veículo vai rápido demais",
         "seat_occupied": "Este assento está ocupado",
         "race_harness_on": "Tens um cinto de corrida posto, não podes mudar",
