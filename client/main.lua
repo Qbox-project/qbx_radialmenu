@@ -247,33 +247,26 @@ RegisterNetEvent('qb-radialmenu:client:noPlayers', function()
     exports.qbx_core:Notify(locale('error.no_people_nearby'), 'error', 2500)
 end)
 
+---Doors moved by a client that does not own the vehicle fall back for everyone else.
+---@param vehicle number
+---@param door number
+---@param open boolean
+function SetVehicleDoor(vehicle, door, open)
+    if not NetworkHasControlOfEntity(vehicle) then
+        TriggerServerEvent('qb-radialmenu:trunk:server:Door', open, qbx.getVehiclePlate(vehicle), door)
+    elseif open then
+        SetVehicleDoorOpen(vehicle, door, false, false)
+    else
+        SetVehicleDoorShut(vehicle, door, false)
+    end
+end
+
 RegisterNetEvent('qb-radialmenu:client:openDoor', function(id)
     local door = id
     local coords = GetEntityCoords(cache.ped)
     local closestVehicle = cache.vehicle or lib.getClosestVehicle(coords, 5.0, false)
     if closestVehicle and closestVehicle ~= 0 then
-        if closestVehicle ~= cache.vehicle then
-            local plate = qbx.getVehiclePlate(closestVehicle)
-            if GetVehicleDoorAngleRatio(closestVehicle, door) > 0.0 then
-                if not IsVehicleSeatFree(closestVehicle, -1) then
-                    TriggerServerEvent('qb-radialmenu:trunk:server:Door', false, plate, door)
-                else
-                    SetVehicleDoorShut(closestVehicle, door, false)
-                end
-            else
-                if not IsVehicleSeatFree(closestVehicle, -1) then
-                    TriggerServerEvent('qb-radialmenu:trunk:server:Door', true, plate, door)
-                else
-                    SetVehicleDoorOpen(closestVehicle, door, false, false)
-                end
-            end
-        else
-            if GetVehicleDoorAngleRatio(closestVehicle, door) > 0.0 then
-                SetVehicleDoorShut(closestVehicle, door, false)
-            else
-                SetVehicleDoorOpen(closestVehicle, door, false, false)
-            end
-        end
+        SetVehicleDoor(closestVehicle, door, GetVehicleDoorAngleRatio(closestVehicle, door) <= 0.0)
     else
         exports.qbx_core:Notify(locale('error.no_vehicle_found'), 'error', 2500)
     end

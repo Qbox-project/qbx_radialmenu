@@ -189,7 +189,7 @@ RegisterNetEvent('qb-trunk:client:GetIn', function()
                             trunkPlate = plate
                             inTrunk = true
                             Wait(500)
-                            SetVehicleDoorShut(closestVehicle, 5, false)
+                            SetVehicleDoor(closestVehicle, 5, false)
                             exports.qbx_core:Notify(locale("success.entered_trunk"), 'success', 4000)
                             TrunkCam(true)
                         else
@@ -261,21 +261,13 @@ CreateThread(function()
                     if GetVehicleDoorAngleRatio(vehicle, 5) > 0 then
                         DrawText3Ds(drawPos.x, drawPos.y, drawPos.z + 0.5, locale("general.close_trunk_button"))
                         if IsControlJustPressed(0, 47) then
-                            if not IsVehicleSeatFree(vehicle, -1) then
-                                TriggerServerEvent('qb-radialmenu:trunk:server:Door', false, plate, 5)
-                            else
-                                SetVehicleDoorShut(vehicle, 5, false)
-                            end
+                            SetVehicleDoor(vehicle, 5, false)
                             Wait(100)
                         end
                     else
                         DrawText3Ds(drawPos.x, drawPos.y, drawPos.z + 0.5, locale("general.open_trunk_button"))
                         if IsControlJustPressed(0, 47) then
-                            if not IsVehicleSeatFree(vehicle, -1) then
-                                TriggerServerEvent('qb-radialmenu:trunk:server:Door', true, plate, 5)
-                            else
-                                SetVehicleDoorOpen(vehicle, 5, false, false)
-                            end
+                            SetVehicleDoor(vehicle, 5, true)
                             Wait(100)
                         end
                     end
