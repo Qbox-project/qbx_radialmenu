@@ -196,6 +196,17 @@ local function isEMS()
     return QBX.PlayerData.job.type == 'ems' and QBX.PlayerData.job.onduty
 end
 
+local function removeRadialMenu()
+    lib.hideRadial()
+    lib.removeRadialItem('vehicle')
+    lib.removeRadialItem('gangInteractions')
+    lib.removeRadialItem('jobInteractions')
+
+    for _, item in pairs(config.menuItems) do
+        lib.removeRadialItem(item.id)
+    end
+end
+
 -- Events
 RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
     isDowned = isDead
@@ -204,7 +215,7 @@ RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
         if not ispolice and not isems then
             return lib.disableRadial(true)
         end
-        lib.clearRadialItems()
+        removeRadialMenu()
         lib.addRadialItem({
             id = 'emergencybutton2',
             label = locale('options.emergency_button'),
@@ -219,8 +230,10 @@ RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
             end
         })
     else
-        lib.clearRadialItems()
-        setupRadialMenu()
+        lib.removeRadialItem('emergencybutton2')
+        lib.removeRadialItem('gangInteractions')
+        lib.removeRadialItem('jobInteractions')
+        if QBX.PlayerData.job then setupRadialMenu() end
         lib.disableRadial(false)
     end
 end)
@@ -343,13 +356,6 @@ AddEventHandler('onResourceStart', function(resource)
     if LocalPlayer.state.isLoggedIn then
         setupRadialMenu()
     end
-end)
-
-AddEventHandler('onResourceStop', function(resource)
-    if cache.resource ~= resource then
-        return
-    end
-    lib.clearRadialItems()
 end)
 
 -- Sets the metadata when the player spawns
