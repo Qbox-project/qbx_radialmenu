@@ -612,6 +612,7 @@ return {
         [19] = {allowed = true, x = 0.0, y = -1.0, z = 0.25}, -- Military
         [20] = {allowed = true, x = 0.0, y = -1.0, z = 0.25}, -- Commercial
         [21] = {allowed = true, x = 0.0, y = -1.0, z = 0.25}, -- Trains
+        [22] = {allowed = false, x = 0.0, y = -1.0, z = 0.25}, -- Open Wheel
     },
 
     clothingCommands = {
