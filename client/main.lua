@@ -1,4 +1,5 @@
 local config = require 'config.client'
+local isDowned = false
 
 -----------------------
 ------- Events --------
@@ -102,6 +103,8 @@ local function convert(tbl)
 end
 
 function setupVehicleMenu(seat)
+    if isDowned then return end
+
     local vehicleMenu = {
         id = 'vehicle',
         label = locale('options.vehicle'),
@@ -140,6 +143,8 @@ function setupVehicleMenu(seat)
 end
 
 local function setupRadialMenu()
+    if isDowned then return end
+
     setupVehicleMenu()
 
     for _, v in pairs(config.menuItems) do
@@ -177,6 +182,7 @@ end
 
 -- Events
 RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
+    isDowned = isDead
     if isDead then
         local ispolice, isems = isPolice(), isEMS()
         if not ispolice and not isems then
@@ -332,6 +338,7 @@ end)
 
 -- Sets the metadata when the player spawns
 AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
+    isDowned = false
     setupRadialMenu()
 end)
 
@@ -342,7 +349,7 @@ end)
 
 RegisterNetEvent('QBCore:Client:SetDuty', function(onDuty)
     lib.removeRadialItem('jobInteractions')
-    if onDuty and config.jobItems[QBX.PlayerData.job.name] then
+    if onDuty and not isDowned and config.jobItems[QBX.PlayerData.job.name] then
         lib.addRadialItem(convert({
             id = 'jobInteractions',
             label = locale('general.job_radial'),
@@ -354,7 +361,7 @@ end)
 
 RegisterNetEvent('QBCore:Client:OnGangUpdate', function(gang)
     lib.removeRadialItem('gangInteractions')
-    if config.gangItems[gang.name] and next(config.gangItems[gang.name]) then
+    if not isDowned and config.gangItems[gang.name] and next(config.gangItems[gang.name]) then
         lib.addRadialItem(convert({
             id = 'gangInteractions',
             label = locale('general.gang_radial'),
