@@ -5,6 +5,7 @@
         "extra_deactivated": "Lisa %s on deaktiveeritud",
         "extra_not_present": "Lisa %s ei ole autole paigaldatud",
         "not_driver": "Sa pole sõiduki juht",
+        "not_in_vehicle": "Sa pole sõidukis",
         "vehicle_driving_fast": "See sõiduk sõidab liiga kiiresti",
         "seat_occupied": "See koht on juba võetud",
         "race_harness_on": "Sul on kihutamisega probleeme, sa ei saa kohta vahetada",

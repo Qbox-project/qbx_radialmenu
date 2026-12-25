@@ -5,6 +5,7 @@
         "extra_deactivated": "Extra %s har inaktiverats",
         "extra_not_present": "Extra %s finns inte till detta fordon",
         "not_driver": "Du är inte föraren",
+        "not_in_vehicle": "Du är inte i ett fordon",
         "vehicle_driving_fast": "Fordonet färdas för fort",
         "seat_occupied": "Sätet är upptaget",
         "race_harness_on": "Du har 4-punktsbälte på dig, det går inte att byta",

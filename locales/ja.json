@@ -6,6 +6,7 @@
     "extra_deactivated": "エクストラ %s が無効化されました。",
     "extra_not_present": "この車両にはエクストラ %s が存在しません。",
     "not_driver": "あなたはこの車両の運転手ではありません。",
+    "not_in_vehicle": "車両に乗っていません。",
     "vehicle_driving_fast": "この車両は速度が速すぎます。",
     "seat_occupied": "このシートは使用中です。",
     "race_harness_on": "レーシングハーネスを装着しています。切り替えできません。",

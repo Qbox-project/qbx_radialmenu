@@ -5,6 +5,7 @@
       "extra_deactivated": "Extra %s wurde deaktiviert",
       "extra_not_present": "Extra %s ist bei diesem Fahrzeug nicht vorhanden",
       "not_driver": "Du bist nicht der Fahrer des Fahrzeugs",
+      "not_in_vehicle": "Du bist in keinem Fahrzeug",
       "vehicle_driving_fast": "Dieses Fahrzeug fährt zu schnell",
       "race_harness_on": "Du hast einen Renn-Gurt an; du kannst nicht wechseln",
       "obj_not_found": "Das angeforderte Objekt konnte nicht erstellt werden",
