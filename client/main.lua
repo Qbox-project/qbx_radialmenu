@@ -207,6 +207,13 @@ local function removeRadialMenu()
     end
 end
 
+local function removeCharacterItems()
+    lib.removeRadialItem('emergencybutton2')
+    lib.removeRadialItem('gangInteractions')
+    lib.removeRadialItem('jobInteractions')
+    lib.disableRadial(false)
+end
+
 -- Events
 RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
     isDowned = isDead
@@ -230,11 +237,8 @@ RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
             end
         })
     else
-        lib.removeRadialItem('emergencybutton2')
-        lib.removeRadialItem('gangInteractions')
-        lib.removeRadialItem('jobInteractions')
+        removeCharacterItems()
         if QBX.PlayerData.job then setupRadialMenu() end
-        lib.disableRadial(false)
     end
 end)
 
@@ -361,6 +365,7 @@ end)
 -- Sets the metadata when the player spawns
 AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
     isDowned = false
+    removeCharacterItems()
     setupRadialMenu()
 end)
 
