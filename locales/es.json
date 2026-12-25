@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "No hay jugadores cerca",
+        "no_vehicle_nearby": "No hay vehículos cercanos para voltear.",
         "no_vehicle_found": "Ningún vehículo encontrado",
         "extra_deactivated": "Extra %s ha sido desactivado",
         "extra_not_present": "Extra %s No está presente en este vehículo.",
@@ -16,14 +17,16 @@
         "trunk_closed": "El maletero esta cerrado",
         "cant_enter_trunk": "No puedes entrar en este maletero",
         "already_in_trunk": "Ya estas en el maletero",
-        "someone_in_trunk": "Alguien ya está en el maletero."
+        "someone_in_trunk": "Alguien ya está en el maletero.",
+        "cancel_task": "Cancelado"
     },
     "progress": {
         "flipping_car": "Voltear el vehículo.."
     },
     "success": {
         "extra_activated": "Extra %s Ha sido activado",
-        "entered_trunk": "entraste en el maletero"
+        "entered_trunk": "entraste en el maletero",
+        "flipped_car": "¡Vehículo volteado con éxito!"
     },
     "info": {
         "no_variants": "No parece haber ninguna variante para esto.",
@@ -38,9 +41,13 @@
         "close_trunk_button": "[G] Cerrar el maletero",
         "open_trunk_button": "[G] Abrir el maletero",
         "getintrunk_command_desc": "Meterse en el maletero",
-        "putintrunk_command_desc": "Poner jugador en maletero"
+        "putintrunk_command_desc": "Poner jugador en maletero",
+        "gang_radial": "Banda",
+        "job_radial": "Trabajo"
     },
     "options": {
+        "flip": "Voltear el vehículo",
+        "vehicle": "Vehículo",
         "emergency_button": "Boton de emergencia",
         "driver_seat": "Asiento del conductor",
         "passenger_seat": "Asiento del pasajero",

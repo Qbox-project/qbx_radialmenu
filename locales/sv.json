@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Ingen spelare i närheten",
+        "no_vehicle_nearby": "Inget fordon i närheten att vända",
         "no_vehicle_found": "Inget fordon kunde hittas",
         "extra_deactivated": "Extra %s har inaktiverats",
         "extra_not_present": "Extra %s finns inte till detta fordon",
@@ -16,11 +17,16 @@
         "trunk_closed": "Bakluckan är stängd",
         "cant_enter_trunk": "Du kan inte hoppa in i bagageutrymmet",
         "already_in_trunk": "Du är redan i bagageutrymmet",
-        "someone_in_trunk": "Det är redan någon i bagageutrymmet"
+        "someone_in_trunk": "Det är redan någon i bagageutrymmet",
+        "cancel_task": "Avbruten"
+    },
+    "progress": {
+        "flipping_car": "Vänder fordonet..."
     },
     "success": {
         "extra_activated": "Extra %s har aktiverats",
-        "entered_trunk": "Du är i bagageutrymmet"
+        "entered_trunk": "Du är i bagageutrymmet",
+        "flipped_car": "Fordonet har vänts!"
     },
     "info": {
         "no_variants": "Det verkar inte finnas några variationer av detta",
@@ -35,9 +41,13 @@
         "close_trunk_button": "[G] Stäng bagageluckan",
         "open_trunk_button": "[G] Öppna bagageluckan",
         "getintrunk_command_desc": "Hoppa in i bagageutrymmet",
-        "putintrunk_command_desc": "Stoppa spelare i bagageutrymmet"
+        "putintrunk_command_desc": "Stoppa spelare i bagageutrymmet",
+        "gang_radial": "Gäng",
+        "job_radial": "Jobb"
     },
     "options": {
+        "flip": "Vänd fordonet",
+        "vehicle": "Fordon",
         "emergency_button": "Överfallslarm",
         "driver_seat": "Förarsäte",
         "passenger_seat": "Passagerarsäte",

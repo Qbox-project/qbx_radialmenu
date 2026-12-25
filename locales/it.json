@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Nessun cittadino nelle vicinanze",
+        "no_vehicle_nearby": "Nessun veicolo da raddrizzare nelle vicinanze",
         "no_vehicle_found": "Nessun veicolo trovato",
         "extra_deactivated": "Extra %s è stato disattivato",
         "extra_not_present": "Extra %s non è presente su questo veicolo",
@@ -16,11 +17,16 @@
         "trunk_closed": "Il bagagliaio è chiuso",
         "cant_enter_trunk": "Non puoi entrare in questo bagagliaio",
         "already_in_trunk": "Sei già nel bagagliaio",
-        "someone_in_trunk": "Qualcuno è già nel bagagliaio"
+        "someone_in_trunk": "Qualcuno è già nel bagagliaio",
+        "cancel_task": "Annullato"
+    },
+    "progress": {
+        "flipping_car": "Raddrizzando il veicolo..."
     },
     "success": {
         "extra_activated": "Extra %s è stato attivato",
-        "entered_trunk": "Tu sei nel bagagliaio"
+        "entered_trunk": "Tu sei nel bagagliaio",
+        "flipped_car": "Veicolo raddrizzato con successo!"
     },
     "info": {
         "no_variants": "Non sembrano esserci varianti per questo",
@@ -35,9 +41,13 @@
         "close_trunk_button": "[G] Chiudi il bagagliaio",
         "open_trunk_button": "[G] Apri il bagagliaio",
         "getintrunk_command_desc": "Entra nel bagagliaio",
-        "putintrunk_command_desc": "Metti cittadino nel bagagliaio"
+        "putintrunk_command_desc": "Metti cittadino nel bagagliaio",
+        "gang_radial": "Gang",
+        "job_radial": "Lavoro"
     },
     "options": {
+        "flip": "Raddrizza il veicolo",
+        "vehicle": "Veicolo",
         "emergency_button": "Bottone di emergenza",
         "driver_seat": "sedile del conducente",
         "passenger_seat": "sedile del passeggero",

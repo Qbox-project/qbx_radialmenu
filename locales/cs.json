@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Žádní hráči v okolí",
+        "no_vehicle_nearby": "V okolí není žádné vozidlo k převrácení",
         "no_vehicle_found": "Nenalezeno žádné vozidlo",
         "extra_deactivated": "Dodatek %s byl deaktivován",
         "extra_not_present": "Dodatek %s na tomto vozidle není k dispozici",
@@ -24,7 +25,8 @@
     },
     "success": {
         "extra_activated": "Dodatek %s byl aktivován",
-        "entered_trunk": "Jste v kufru"
+        "entered_trunk": "Jste v kufru",
+        "flipped_car": "Vozidlo bylo úspěšně převráceno"
     },
     "info": {
         "no_variants": "Nezdá se, že by zde byly varianty pro tento model",
