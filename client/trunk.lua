@@ -110,7 +110,7 @@ RegisterNetEvent('qb-trunk:client:KidnapGetIn', function(vehicleNetId)
     if closestVehicle == 0 then return end
     local vehClass = GetVehicleClass(closestVehicle)
     local plate = qbx.getVehiclePlate(closestVehicle)
-    if config.trunkClasses[vehClass].allowed then
+    if config.trunkClasses[vehClass]?.allowed then
         local isBusy = lib.callback.await('qb-trunk:server:getTrunkBusy', false, plate)
         if not disabledTrunk[GetEntityModel(closestVehicle)] then
             if not inTrunk then
@@ -169,10 +169,10 @@ end)
 RegisterNetEvent('qb-trunk:client:GetIn', function()
     local coords = GetEntityCoords(cache.ped)
     local closestVehicle = lib.getClosestVehicle(coords, 5.0, false)
-    if closestVehicle ~= 0 then
+    if closestVehicle then
         local vehClass = GetVehicleClass(closestVehicle)
         local plate = qbx.getVehiclePlate(closestVehicle)
-        if config.trunkClasses[vehClass].allowed then
+        if config.trunkClasses[vehClass]?.allowed then
             local isBusy = lib.callback.await('qb-trunk:server:getTrunkBusy', false, plate)
             if not disabledTrunk[GetEntityModel(closestVehicle)] then
                 if not inTrunk then
