@@ -179,7 +179,7 @@ end
 RegisterNetEvent('radialmenu:client:deadradial', function(isDead)
     if isDead then
         local ispolice, isems = isPolice(), isEMS()
-        if not ispolice or isems then
+        if not ispolice and not isems then
             return lib.disableRadial(true)
         end
         lib.clearRadialItems()
