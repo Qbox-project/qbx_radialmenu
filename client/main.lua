@@ -53,6 +53,8 @@ end
 -----------------------
 
 local function convert(tbl)
+    local label = tostring(tbl.label or tbl.title or tbl.id or '')
+
     if tbl.items then
         local items = {}
         for _, v in pairs(tbl.items) do
@@ -66,39 +68,51 @@ local function convert(tbl)
 
         return {
             id = tbl.id,
-            label = tbl.label,
+            label = label,
             icon = tbl.icon,
             menu = tbl.id .. 'Menu'
         }
     end
 
+    local args = tbl.args or tbl.arg
     local action
     if tbl.event then
         action = function()
-            TriggerEvent(tbl.event, tbl.args or nil)
+            if tbl.type == 'server' then
+                TriggerServerEvent(tbl.event, args)
+            elseif tbl.type == 'command' or tbl.type == 'qbcommand' then
+                ExecuteCommand(tbl.event)
+            else
+                TriggerEvent(tbl.event, args)
+            end
         end
     elseif tbl.serverEvent then
         action = function()
-            TriggerServerEvent(tbl.serverEvent, tbl.args or nil)
+            TriggerServerEvent(tbl.serverEvent, args)
         end
     elseif tbl.action then
-        action = tbl.action(tbl.arg)
+        action = function()
+            local handler = tbl.action(args)
+            if type(handler) == 'function' or getmetatable(handler)?.__call then
+                handler()
+            end
+        end
     elseif tbl.command then
         action = function()
-            ExecuteCommand(tbl.command .. ' ' .. tbl.args)
+            ExecuteCommand(args and tbl.command .. ' ' .. args or tbl.command)
         end
     end
 
     return {
         id = tbl.id,
-        label = tbl.label,
+        label = label,
         icon = tbl.icon,
         onSelect = tbl.onSelect or function()
             if action then
                 action()
             end
         end,
-        keepOpen = tbl.keepOpen
+        keepOpen = tbl.keepOpen or tbl.shouldClose == false
     }
 end
 
@@ -131,7 +145,9 @@ function setupVehicleMenu(seat)
     end
 
     if config.vehicleSeats and seat then
-        vehicleItems[#vehicleItems + 1] = config.vehicleSeats
+        local seatsItem = convert(config.vehicleSeats)
+        seatsItem.menu = 'vehicleSeatsMenu'
+        vehicleItems[#vehicleItems + 1] = seatsItem
     end
 
     lib.registerRadial({
