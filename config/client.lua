@@ -10,12 +10,6 @@ return {
             label = 'Citizen',
             items = {
                 {
-                    id = 'givenum',
-                    icon = 'address-book',
-                    label = 'Give Contact Details',
-                    event = 'qb-phone:client:GiveContactDetails'
-                },
-                {
                     id = 'getintrunk',
                     icon = 'car',
                     label = 'Get In Trunk',
@@ -67,12 +61,6 @@ return {
                             icon = 'user-group',
                             label = 'Escort',
                             event = 'police:client:EscortPlayer',
-                        },
-                        {
-                            id = 'takeHostage',
-                            icon = 'child',
-                            label = 'Take Hostage',
-                            event = 'police:client:TakeHostage',
                         },
                     },
                 },
@@ -220,12 +208,6 @@ return {
                 icon = 'bell',
                 label = 'Emergency Button',
                 event = 'police:client:SendPoliceEmergencyAlert',
-            },
-            {
-                id = 'resetHouse',
-                icon = 'key',
-                label = 'Reset House Lock',
-                event = 'qb-houses:client:ResetHouse',
             },
             {
                 id = 'revokeDriversLicense',
