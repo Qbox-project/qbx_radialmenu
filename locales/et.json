@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Ühtegi mängijat pole läheduses",
+        "no_vehicle_nearby": "Läheduses pole sõidukit, mida ratastele keerata.",
         "no_vehicle_found": "Ühtegi sõidukit ei leitud",
         "extra_deactivated": "Lisa %s on deaktiveeritud",
         "extra_not_present": "Lisa %s ei ole autole paigaldatud",
@@ -16,11 +17,16 @@
         "trunk_closed": "Pagasiruum on suletud",
         "cant_enter_trunk": "Sellesse pagasiruumi sa ei pääse",
         "already_in_trunk": "Sa oled juba pagasiruumis",
-        "someone_in_trunk": "Keegi on juba pagasiruumis"
+        "someone_in_trunk": "Keegi on juba pagasiruumis",
+        "cancel_task": "Tühistatud"
+    },
+    "progress": {
+        "flipping_car": "Sõiduki ratastele keeramine..."
     },
     "success": {
         "extra_activated": "Lisa %s on aktiveeritud",
-        "entered_trunk": "Sa oled pagasiruumis"
+        "entered_trunk": "Sa oled pagasiruumis",
+        "flipped_car": "Sõiduk on edukalt ratastele keeratud!"
     },
     "info": {
         "no_variants": "Selle jaoks ei paista ühtegi varianti olevat",
@@ -35,9 +41,13 @@
         "close_trunk_button": "[~g~G~w~] Sulge pagasiruum",
         "open_trunk_button": "[~g~G~w~] Ava pagasiruum",
         "getintrunk_command_desc": "Astuge pagasiruumi",
-        "putintrunk_command_desc": "Pange mängija pagasiruumi"
+        "putintrunk_command_desc": "Pange mängija pagasiruumi",
+        "gang_radial": "Grupeering",
+        "job_radial": "Töö"
     },
     "options": {
+        "flip": "Keera sõiduk ratastele",
+        "vehicle": "Sõiduk",
         "emergency_button": "Hädaabi nupp",
         "driver_seat": "Juhi iste",
         "passenger_seat": "Reisijaiste",

@@ -7,6 +7,7 @@
         "not_driver": "Du er ikke føreren af køretøjet",
         "not_in_vehicle": "Du er ikke i et køretøj",
         "vehicle_driving_fast": "Dette køretøj bevæger sig for hurtigt",
+        "seat_occupied": "Dette sæde er optaget",
         "race_harness_on": "Du har en racer-selepude på; du kan ikke skifte",
         "obj_not_found": "Kunne ikke oprette det ønskede objekt",
         "not_near_ambulance": "Du er ikke nær en ambulance",
@@ -31,7 +32,8 @@
         "no_variants": "Der ser ikke ud til at være nogen varianter af dette",
         "wrong_ped": "Denne ped-model tillader ikke denne mulighed",
         "nothing_to_remove": "Det ser ikke ud til, at du har noget at fjerne",
-        "already_wearing": "Du har allerede det på"
+        "already_wearing": "Du har allerede det på",
+        "switched_seats": "Du sidder nu her: %s"
     },
     "general": {
         "command_description": "Åbn radialmenu",

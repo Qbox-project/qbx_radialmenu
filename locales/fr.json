@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Aucun joueur n'est à proximité.",
+        "no_vehicle_nearby": "Aucun véhicule à retourner à proximité.",
         "no_vehicle_found": "Aucun véhicule n'a été retrouvé.",
         "extra_deactivated": "L'extra %s ont été désactivés.",
         "extra_not_present": "L'extra %s ne sont pas présents sur ce véhicule.",
@@ -24,7 +25,8 @@
     },
     "success": {
         "extra_activated": "L'extra %s ont été activés.",
-        "entered_trunk": "Tu es dans le coffre."
+        "entered_trunk": "Tu es dans le coffre.",
+        "flipped_car": "Véhicule retourné avec succès !"
     },
     "info": {
         "no_variants": "Il ne semble pas y avoir de variantes pour cela.",

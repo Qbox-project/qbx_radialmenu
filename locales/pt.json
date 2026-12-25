@@ -1,6 +1,7 @@
 {
     "error": {
         "no_people_nearby": "Não existem jogadores perto",
+        "no_vehicle_nearby": "Nenhum veículo nas proximidades para virar",
         "no_vehicle_found": "Veículo não encontrado",
         "extra_deactivated": "Extra %s foi desativado",
         "extra_not_present": "Extra %s não está definido neste veículo",
@@ -16,11 +17,16 @@
         "trunk_closed": "A bagageira está trancada",
         "cant_enter_trunk": "Não podes entrar nesta bagageira",
         "already_in_trunk": "Já estás dentro da bagageira",
-        "someone_in_trunk": "Já existe alguém na bagageira"
+        "someone_in_trunk": "Já existe alguém na bagageira",
+        "cancel_task": "Cancelado"
+    },
+    "progress": {
+        "flipping_car": "A virar o veículo..."
     },
     "success": {
         "extra_activated": "Extra %s ativado",
-        "entered_trunk": "Entraste na bagageira"
+        "entered_trunk": "Entraste na bagageira",
+        "flipped_car": "Veículo virado com sucesso!"
     },
     "info": {
         "no_variants": "Não parece haver nenhuma variante para isto",
@@ -35,9 +41,13 @@
         "close_trunk_button": "[G] Fechar Bagageira",
         "open_trunk_button": "[G] Abrir Bagageira",
         "getintrunk_command_desc": "Entrar Na Bagageira",
-        "putintrunk_command_desc": "Colocar Pessoa Na Bagageira"
+        "putintrunk_command_desc": "Colocar Pessoa Na Bagageira",
+        "gang_radial": "Gangue",
+        "job_radial": "Emprego"
     },
     "options": {
+        "flip": "Virar Veículo",
+        "vehicle": "Veículo",
         "emergency_button": "Botão De Emergência",
         "driver_seat": "Assento Condutor",
         "passenger_seat": "Assento Passageiro",

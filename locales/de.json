@@ -7,6 +7,7 @@
       "not_driver": "Du bist nicht der Fahrer des Fahrzeugs",
       "not_in_vehicle": "Du bist in keinem Fahrzeug",
       "vehicle_driving_fast": "Dieses Fahrzeug fährt zu schnell",
+      "seat_occupied": "Dieser Sitz ist besetzt",
       "race_harness_on": "Du hast einen Renn-Gurt an; du kannst nicht wechseln",
       "obj_not_found": "Das angeforderte Objekt konnte nicht erstellt werden",
       "not_near_ambulance": "Du bist nicht in der Nähe eines Krankenwagens",
@@ -31,7 +32,8 @@
       "no_variants": "Es scheint keine Varianten dafür zu geben",
       "wrong_ped": "Dieses Ped-Modell erlaubt diese Option nicht",
       "nothing_to_remove": "Es scheint, als hättest du nichts zu entfernen",
-      "already_wearing": "Du trägst das bereits"
+      "already_wearing": "Du trägst das bereits",
+      "switched_seats": "Du sitzt jetzt hier: %s"
     },
     "general": {
       "command_description": "Radialmenü öffnen",
