@@ -245,6 +245,12 @@ return {
                         event = 'hospital:client:CheckStatus',
                     },
                     {
+                        id = 'checkStatus',
+                        icon = 'question',
+                        label = 'Check Status',
+                        event = 'police:client:CheckStatus',
+                    },
+                    {
                         id = 'escort',
                         icon = 'user-group',
                         label = 'Escort',
